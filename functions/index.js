@@ -8,7 +8,7 @@ const { DateTime } = require("luxon");
 
 initializeApp();
 
-const APP_URL = process.env.NOTE_APP_URL || "https://notes-app-nurlan.com"; // used in share emails
+const APP_URL = "https://notes-app-nurlan.netlify.app"; // used in share emails
 
 /*******************************
  * NOTES: share email on changes
@@ -34,7 +34,7 @@ exports.emailOnShare = onDocumentWritten("notes/{noteId}", async (event) => {
 
   const noteTitle = after.title || "a note";
   const noteId = event.params.noteId;
-  const noteLink = `${APP_URL}/notes/${encodeURIComponent(noteId)}`;
+  const noteLink = `${APP_URL}/dashboard`;
 
   const isEmail = (s) => typeof s === "string" && s.includes("@");
   const toEmails = (
